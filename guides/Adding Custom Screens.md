@@ -4,7 +4,7 @@ If you want a custom screen in your scenario, you will need to know some javascr
 
 Here is a basic rundown of adding a custom screen to an example scenario (1964 The Beatles) called 'Fan Club'. This screen displays the player's current counter levels.
 
-## How Do Custom Screens Work?
+## How Do Custom Views Work?
 
 Custom screens are just html that you inject into the game. You can style them with css just like you would any other element of an OSEG scenario, and you can populate their values with javascript when you create them.
 
@@ -39,3 +39,7 @@ This will result in a button called "Fan Club" being added to the game, and when
 ![Fan club example](https://i.imgur.com/KLgRELH.png)
 
 You can imagine with more time spend on styling the css and organizing html, you could show anything you wanted in here!
+
+## Previewing Custom Views
+
+You can preview views that you have added in onScenarioStarted in the Custom View tab of the OSEG editor. It should update as you update your logic.js code, but may be slightly behind what you are typing. It is helpful for getting live updates though!
