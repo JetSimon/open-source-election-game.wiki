@@ -44,7 +44,7 @@ function createEnding(engine, results) {
 }
 ```
 
-## Return different endings depending on player candidate
+## Different Endings for Different Candidates
 
 Let's say you have one candidate (Alice) with id is 1 and another candidate (Bob) with id 2. To return a different ending depending on who the player played as, do this (it doesn't matter if they won or lost yet).
 
@@ -72,7 +72,7 @@ function createEnding(engine, results) {
 }
 ```
 
-## Return different ending depending if player won or lost or deadlocked
+## Different Ending for Win, Loss, Deadlock
 
 For this example we will only show the case where the player played as Alice, but you could extend it to work with any number of candidates.
 
@@ -223,3 +223,7 @@ if (pvRatio > 0.25) { // If this candidate got more than 25% of the votes
     // Return some ending
 }
 ```
+
+## More Examples
+
+For more advanced examples (there are many ways to do the same thing) see the templates in the OSEG editor and check out their createEnding functions. If you are confused, ask in the Discord.
