@@ -51,7 +51,7 @@ Let's say you have one candidate (Alice) with id is 1 and another candidate (Bob
 ```js
 function createEnding(engine, results) {
     
-    const playerId = engine.getPlayerCandidateController.getId(); // Call a function in engine to know who the player played as
+    const playerId = engine.getPlayerCandidateController().getId(); // Call a function in engine to know who the player played as
 
     if (playerId == 1) { // If player played as Alice (id is 1)
         const endingSlide = {
@@ -81,7 +81,7 @@ Note you don't *have* to make a variable named endingSlide. You can just return 
 ```js
 function createEnding(engine, results) {
     
-    const playerId = engine.getPlayerCandidateController.getId(); // Call a function in engine to know who the player played as
+    const playerId = engine.getPlayerCandidateController().getId(); // Call a function in engine to know who the player played as
 
     if (playerId == 1) { // If player played as Alice (id is 1)
         if (engine.playerWonEv(results)) { // Player won EV. Note that results is fed into this function to determine who won
