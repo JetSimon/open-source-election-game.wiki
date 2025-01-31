@@ -40,7 +40,9 @@ function createEnding(engine, results) {
     const endingSlides = [endingSlide]; // The [ ] means it is a list. You could also return multiple slides like [endingSlide, otherEndingSlide] if you declared another ending slide above named otherEndingSlide
 
     // This is important! You need to return an ending.
-    return endingSlides;
+    return {
+        slides: endingSlides;
+    }
 }
 ```
 
@@ -59,7 +61,9 @@ function createEnding(engine, results) {
             endingHeader : "You won or lost or tied as Alice!",
             endingText : "This is the ending of all time"
         }
-        return [endingSlide];
+        return {
+            slides: [endingSlide]
+        }
     }
     else if (playerId == 2) { // If player played as Bob (id is 2)
         const endingSlide = {
@@ -67,7 +71,9 @@ function createEnding(engine, results) {
             endingHeader : "You won or lost or tied as Bob!",
             endingText : "This is the ending of all time"
         }
-        return [endingSlide];
+        return {
+            slides: [endingSlide];
+        }
     }
 }
 ```
@@ -85,25 +91,31 @@ function createEnding(engine, results) {
 
     if (playerId == 1) { // If player played as Alice (id is 1)
         if (engine.playerWonEv(results)) { // Player won EV. Note that results is fed into this function to determine who won
-            return [{
-                imageUrl : "https://placecats.com/500/500",
-                endingHeader : "You won",
-                endingText : "You won"
-            }]
+            return {
+                slides : [
+                    imageUrl : "https://placecats.com/500/500",
+                    endingHeader : "You won",
+                    endingText : "You won"
+                ]
+            }
         }
         else if(engine.isDeadlock(results)) { // Now check for deadlock
-            return [{
-                imageUrl : "https://placecats.com/500/500",
-                endingHeader : "You tied",
-                endingText : "You tied"
-            }]
+            return {
+                slides : [
+                    imageUrl : "https://placecats.com/500/500",
+                    endingHeader : "You tied",
+                    endingText : "You tied"
+                ]
+            }
         }
         else { // Finally, if the player did not win or tie. They must have lost.
-            return [{
-                imageUrl : "https://placecats.com/500/500",
-                endingHeader : "You lost",
-                endingText : "You lost"
-            }]
+            return {
+                slides : [
+                    imageUrl : "https://placecats.com/500/500",
+                    endingHeader : "You lost",
+                    endingText : "You lost"
+                ]
+            }
         }
     }
     else if (playerId == 2) {
@@ -118,23 +130,25 @@ Here is an example of returning an ending with multiple slides. Note each slide 
 
 ```js
 function createEnding(engine, results) {
-    return [
-        {
-                imageUrl : "https://placecats.com/500/500",
-                endingHeader : "Ending",
-                endingText : "Slide 1"
-        },
-        {
-                imageUrl : "https://placecats.com/500/500",
-                endingHeader : "Ending",
-                endingText : "Slide 2"
-        },
-        {
-                imageUrl : "https://placecats.com/500/500",
-                endingHeader : "Ending",
-                endingText : "Slide 3"
-        }
-    ]
+    return {
+        slides: [
+            {
+                    imageUrl : "https://placecats.com/500/500",
+                    endingHeader : "Ending",
+                    endingText : "Slide 1"
+            },
+            {
+                    imageUrl : "https://placecats.com/500/500",
+                    endingHeader : "Ending",
+                    endingText : "Slide 2"
+            },
+            {
+                    imageUrl : "https://placecats.com/500/500",
+                    endingHeader : "Ending",
+                    endingText : "Slide 3"
+            }
+        ]
+    }
 }
 ```
 
@@ -148,13 +162,15 @@ In this example, the running mate's id is 3.
 function createEnding(engine, results) {
 
     if(engine.runningMateId == 3) {
-        return [
-            {
-                    imageUrl : "https://placecats.com/500/500",
-                    endingHeader : "You did it!",
-                    endingText : "And your running mate had id 3"
-            },
-        ]
+        return {
+            slides: [
+                {
+                        imageUrl : "https://placecats.com/500/500",
+                        endingHeader : "You did it!",
+                        endingText : "And your running mate had id 3"
+                },
+            ]
+        }
     }
 
 }
