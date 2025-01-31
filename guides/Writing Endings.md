@@ -93,27 +93,33 @@ function createEnding(engine, results) {
         if (engine.playerWonEv(results)) { // Player won EV. Note that results is fed into this function to determine who won
             return {
                 slides : [
-                    imageUrl : "https://placecats.com/500/500",
-                    endingHeader : "You won",
-                    endingText : "You won"
+                    {
+                        imageUrl : "https://placecats.com/500/500",
+                        endingHeader : "You won",
+                        endingText : "You won"
+                    }
                 ]
             }
         }
         else if(engine.isDeadlock(results)) { // Now check for deadlock
             return {
                 slides : [
-                    imageUrl : "https://placecats.com/500/500",
-                    endingHeader : "You tied",
-                    endingText : "You tied"
+                    {
+                        imageUrl : "https://placecats.com/500/500",
+                        endingHeader : "You tied",
+                        endingText : "You tied"
+                    }
                 ]
             }
         }
         else { // Finally, if the player did not win or tie. They must have lost.
             return {
                 slides : [
-                    imageUrl : "https://placecats.com/500/500",
-                    endingHeader : "You lost",
-                    endingText : "You lost"
+                    {
+                        imageUrl : "https://placecats.com/500/500",
+                        endingHeader : "You lost",
+                        endingText : "You lost"
+                    }
                 ]
             }
         }
