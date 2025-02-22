@@ -246,6 +246,25 @@ if (pvRatio > 0.25) { // If this candidate got more than 25% of the votes
 }
 ```
 
+## Checking if Player won PV but lost EV
+
+If you want to create an ending where the player wins the popular vote but loses electoral vote
+```js
+if (!engine.playerWonEv(results) && engine.playerWonPv(results)) {
+    // Return ending
+}
+```
+If you don't want the `engine` in your if statement, you can structure it like this:
+```js
+const playerWonEv = engine.playerWonEv(results);
+const playerWonPv = engine.playerWonPv(results);
+
+if (!playerWonEv && playerWonPv) {
+    // Return ending
+}
+```
+For a ending where player won the electoral but lost popular vote, add `!` before `playerWonPv` and remove the `!` from `playerWonEv`.
+
 ## More Examples
 
 For more advanced examples (there are many ways to do the same thing) see the templates in the OSEG editor and check out their createEnding functions. If you are confused, ask in the Discord.
